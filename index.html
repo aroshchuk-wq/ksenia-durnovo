@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ksenia Durnovò — Contemporary Sculpture in Florence</title>
+  <meta name="description" content="Contemporary figurative sculpture and private art workshops in Florence." />
+  <style>
+    :root{
+      --ink:#101010;
+      --paper:#f7f6f2;
+      --white:#fff;
+      --line:rgba(16,16,16,.18);
+      --muted:#6e6e6a;
+      --accent:#a54f20;
+      --max:1600px;
+      --pad:clamp(20px,3.5vw,64px);
+      --display:clamp(66px,11vw,184px);
+      --h2:clamp(48px,7vw,112px);
+      --h3:clamp(30px,3vw,52px);
+      --body:clamp(17px,1.25vw,22px);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:var(--paper);
+      font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+      font-weight:400;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    button{font:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+    .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+    .serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+    .muted{color:var(--muted)}
+    .rule{height:1px;background:var(--line)}
+
+    .nav{
+      position:fixed;z-index:100;top:0;left:0;width:100%;
+      mix-blend-mode:difference;color:#fff;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:20px var(--pad);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+      pointer-events:none;
+    }
+    .nav a{pointer-events:auto}
+    .nav-links{display:flex;gap:24px}
+
+    /* HERO */
+    .hero{min-height:100svh;background:#0d0d0d;color:#fff;position:relative;overflow:hidden}
+    .hero-grid{
+      position:absolute;inset:0;
+      display:grid;grid-template-columns:1.05fr .75fr .8fr;grid-template-rows:56% 44%;
+      gap:1px;background:#202020;
+    }
+    .hero-grid figure{margin:0;position:relative;overflow:hidden;background:#111}
+    .hero-grid figure:nth-child(1){grid-row:1/3}
+    .hero-grid figure:nth-child(4){grid-column:2/4}
+    .hero-grid img{filter:grayscale(1) contrast(1.08);opacity:.72;transition:transform 1.2s ease,opacity .6s ease}
+    .hero-grid figure:hover img{transform:scale(1.035);opacity:.88}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 42%,rgba(0,0,0,.7));pointer-events:none}
+    .hero-copy{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 42px}
+    .hero-kicker{display:flex;justify-content:space-between;gap:20px;margin-bottom:18px;align-items:end}
+    .hero-title{font-size:var(--display);line-height:.78;letter-spacing:-.075em;margin:0;text-transform:uppercase;font-weight:500}
+    .hero-title span{display:block}
+    .hero-bottom{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:30px;margin-top:28px}
+    .hero-bottom p{font-size:clamp(16px,1.3vw,22px);margin:0;max-width:520px}
+    .scroll{justify-self:end;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+    /* STATEMENT */
+    .statement{padding:clamp(68px,8vw,110px) 0;background:var(--paper);min-height:100svh;display:flex;align-items:center}
+    .statement-grid{display:grid;grid-template-columns:1fr 4fr;gap:40px}
+    .statement h2{font-size:clamp(34px,4.25vw,70px);line-height:1.03;letter-spacing:-.04em;margin:0;max-width:1160px}
+    .statement h2 em{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+
+    /* WORKS */
+    .works{padding:0 0 160px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
+    .section-head h2{font-size:var(--h2);line-height:.88;letter-spacing:-.055em;margin:0;font-weight:500;text-transform:uppercase}
+    .section-head p{max-width:360px;margin:0 0 8px;font-size:14px;line-height:1.45}
+    .work-row{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(18px,3vw,50px);padding:42px 0 110px;border-top:1px solid var(--line)}
+    .work-row.reverse{grid-template-columns:.65fr 1.35fr}
+    .work-row.reverse .work-visual{order:2}
+    .work-visual{min-height:78vh;background:#111;overflow:hidden}
+    .work-visual img{transition:transform .8s ease}
+    .work-visual:hover img{transform:scale(1.02)}
+    .work-info{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-top:4px}
+    .work-info h3{font-size:var(--h3);line-height:.96;letter-spacing:-.04em;margin:0 0 14px}
+    .work-meta{font-size:13px;line-height:1.6;text-transform:uppercase;letter-spacing:.08em}
+    .work-desc{font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,1.4vw,24px);line-height:1.45;max-width:520px}
+    .work-index{font-size:clamp(60px,8vw,120px);line-height:.8;letter-spacing:-.06em;color:#d7d5ce}
+
+    /* ABOUT */
+    .about{background:#fff;padding:clamp(90px,12vw,180px) 0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:start}
+    .about-image{height:min(82vh,980px);position:sticky;top:80px}
+    .about-copy h2{font-size:var(--h2);line-height:.86;letter-spacing:-.06em;margin:0 0 54px;text-transform:uppercase;font-weight:500}
+    .about-copy .lead{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3vw,48px);line-height:1.18;margin-bottom:56px}
+    .about-copy p{font-size:var(--body);line-height:1.55;margin:0 0 26px}
+    .cv{margin-top:72px;border-top:1px solid var(--line)}
+    .cv-row{display:grid;grid-template-columns:130px 1fr;gap:30px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+
+    /* PROCESS */
+    .process{background:#111;color:#fff;padding:clamp(80px,10vw,160px) 0}
+    .process-title{font-size:var(--h2);line-height:.86;letter-spacing:-.06em;margin:0 0 48px;text-transform:uppercase;font-weight:500}
+    .process-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:80vh 52vh;gap:12px}
+    .process-grid figure{margin:0;overflow:hidden;position:relative;background:#222}
+    .process-grid figure:nth-child(1){grid-row:1/3}
+    .process-grid img{filter:grayscale(1)}
+    .process-caption{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:14px;color:#bdbdbd}
+
+    /* WORKSHOPS */
+    .workshops{background:var(--paper);padding:clamp(100px,13vw,200px) 0}
+    .workshops h2{font-size:var(--h2);line-height:.86;letter-spacing:-.06em;margin:0;text-transform:uppercase;font-weight:500}
+    .workshops-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin:38px 0 100px}
+    .workshops-intro p{grid-column:2;font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,2.4vw,40px);line-height:1.25;margin:0}
+    .course{display:grid;grid-template-columns:110px 1.2fr .8fr;gap:clamp(20px,4vw,70px);padding:38px 0;border-top:1px solid var(--line);align-items:start}
+    .course:last-child{border-bottom:1px solid var(--line)}
+    .course-num{font-size:13px;letter-spacing:.12em}
+    .course h3{font-size:clamp(34px,4.2vw,72px);line-height:.94;letter-spacing:-.05em;margin:0 0 20px;font-weight:500}
+    .course-desc{font-size:17px;line-height:1.55;max-width:670px}
+    .course-data{font-size:13px;line-height:1.7;text-transform:uppercase;letter-spacing:.07em}
+    .course-data strong{display:block;font-size:28px;letter-spacing:-.02em;text-transform:none;margin-bottom:14px}
+    .course-cta{display:inline-flex;margin-top:22px;border-bottom:1px solid currentColor;padding-bottom:5px}
+
+    /* EXPERIENCE */
+    .experience{min-height:90vh;position:relative;color:#fff;display:flex;align-items:end;overflow:hidden;background:#111}
+    .experience img{position:absolute;inset:0;filter:grayscale(1);opacity:.66}
+    .experience:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.06))}
+    .experience-copy{position:relative;z-index:2;padding:80px var(--pad);max-width:950px}
+    .experience h2{font-size:var(--h2);line-height:.86;letter-spacing:-.06em;margin:0 0 36px;text-transform:uppercase;font-weight:500}
+    .experience p{font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,2.3vw,38px);line-height:1.28;margin:0 0 32px}
+    .pill{display:inline-block;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:14px 20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+
+    .statement-body{grid-column:2;max-width:880px;margin-top:24px;font-size:14px;line-height:1.58}
+    .statement-body p{margin:0 0 14px}
+    details.more{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+    details.more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:5px}
+    details.more summary::-webkit-details-marker{display:none}
+    details.more summary:after{content:"+";font-size:16px;line-height:1}
+    details.more[open] summary:after{content:"−"}
+    .details-content{padding-top:22px;font-size:15px;line-height:1.65;max-width:760px}
+    .details-content p{margin:0 0 16px}
+    .details-content ul{margin:10px 0 18px;padding-left:18px}
+    .details-content li{margin:5px 0}
+    .studio-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin:42px 0 90px}
+    .studio-intro .studio-copy{grid-column:2}
+    .studio-intro h3{font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0 0 16px}
+    .studio-intro p{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;margin:0;max-width:680px}
+    .cv-section{padding:28px 0;border-bottom:1px solid var(--line)}
+    .cv-section h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
+    .cv-section ul{list-style:none;margin:0;padding:0}
+    .cv-section li{font-size:14px;line-height:1.55;margin:0 0 12px}.cv-date{font-weight:700}
+    .experience .more{border-color:rgba(255,255,255,.35);max-width:720px}
+    .experience .details-content{color:#fff}
+    .experience .details-content ul{columns:2;column-gap:36px}
+    .course .details-content{font-size:14px}
+    .course .details-content strong{font-size:inherit;display:inline;letter-spacing:0;text-transform:none;margin:0}
+
+
+    /* EXPERIENCE MODAL */
+    .modal-trigger{appearance:none;background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;padding:0 0 5px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .experience-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+    .experience-modal.is-open{display:flex}
+    .modal-panel{position:relative;width:min(760px,100%);max-height:min(86vh,860px);overflow:auto;background:var(--paper);color:var(--ink);padding:clamp(28px,5vw,68px)}
+    .modal-close{position:absolute;right:20px;top:16px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer}
+    .modal-panel h3{font-size:clamp(38px,6vw,78px);line-height:.92;letter-spacing:-.05em;text-transform:uppercase;margin:0 50px 30px 0;font-weight:500}
+    .modal-panel p{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;margin:0 0 18px}
+    .modal-panel ul{columns:2;column-gap:34px;margin:14px 0 22px;padding-left:18px;font-size:14px;line-height:1.55}
+    body.modal-open{overflow:hidden}
+
+    /* CONTACT */
+    .contact{background:#fff;padding:clamp(90px,11vw,170px) 0 36px}
+    .contact h2{font-size:var(--display);line-height:.78;letter-spacing:-.075em;margin:0 0 70px;text-transform:uppercase;font-weight:500}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-top:28px;border-top:1px solid var(--line)}
+    .contact-big{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,62px);line-height:1.08}
+    .contact-list{font-size:16px;line-height:1.9}
+    .footer{display:flex;justify-content:space-between;gap:20px;margin-top:120px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+    .reveal.is-visible{opacity:1;transform:none}
+
+    @media (max-width:900px){
+      .nav-links{display:none}
+      .hero-grid{grid-template-columns:1fr 1fr;grid-template-rows:50% 50%}
+      .hero-grid figure:nth-child(1){grid-row:auto}
+      .hero-grid figure:nth-child(4){grid-column:auto}
+      .hero-grid figure:nth-child(5){display:none}
+      .hero-title{font-size:clamp(58px,19vw,100px)}
+      .hero-bottom,.statement-grid,.about-grid,.workshops-intro,.studio-intro,.contact-grid{grid-template-columns:1fr}
+      .statement-grid{gap:30px}
+      .statement-body{grid-column:1}
+      .studio-intro .studio-copy{grid-column:1}
+      .work-row,.work-row.reverse{grid-template-columns:1fr}
+      .work-row.reverse .work-visual{order:0}
+      .work-visual{min-height:68vh}
+      .about-image{position:relative;top:0;height:70vh}
+      .process-grid{grid-template-columns:1fr;grid-template-rows:70vh 52vh 52vh}
+      .process-grid figure:nth-child(1){grid-row:auto}
+      .workshops-intro p{grid-column:1}
+      .course{grid-template-columns:44px 1fr}
+      .course-data{grid-column:2}
+      .contact h2{font-size:clamp(60px,19vw,104px)}
+    }
+
+    @media (max-width:560px){
+      :root{--pad:18px}
+      .hero-grid{opacity:.86}
+      .hero-kicker{align-items:start;flex-direction:column}
+      .hero-bottom{gap:18px}
+      .scroll{justify-self:start}
+      .section-head{align-items:start;flex-direction:column;gap:20px}
+      .work-visual{min-height:56vh}
+      .process-grid{grid-template-rows:64vh 48vh 48vh}
+      .process-caption{grid-template-columns:1fr}
+      .course{grid-template-columns:1fr}
+      .course-data{grid-column:1}
+      .course-num{margin-bottom:10px}
+      .cv-row{grid-template-columns:1fr;gap:6px}
+      .footer{flex-direction:column}
+      .experience .details-content ul{columns:1}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="#top">Ksenia Durnovò</a>
+    <div class="nav-links">
+      <a href="#works">Works</a>
+      <a href="#about">About</a>
+      <a href="#workshops">Workshops</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#workshops">Book a session</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true">
+        <figure><img src="assets/torso-front.jpg" alt=""></figure>
+        <figure><img src="assets/bound-front.jpg" alt=""></figure>
+        <figure><img src="assets/artist-chair.jpg" alt=""></figure>
+        <figure><img src="assets/asleep.jpg" alt=""></figure>
+        <figure><img src="assets/portrait-head.jpg" alt=""></figure>
+      </div>
+      <div class="hero-copy">
+        <div class="hero-kicker eyebrow">
+          <span>Contemporary art in Florence</span>
+          <span>Sculpture · Drawing · Workshops</span>
+        </div>
+        <h1 class="hero-title"><span>Ksenia</span><span>Durnovò</span></h1>
+        <div class="hero-bottom">
+          <p>Contemporary figurative sculpture exploring liminality, transformation, and the unstable boundary between beauty and distortion.</p>
+          <a class="scroll" href="#statement">Discover the practice ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" id="statement">
+      <div class="wrap statement-grid reveal">
+        <div class="eyebrow">Artist statement</div>
+        <h2>Ksenia Durnovo is a contemporary sculptor based in Florence, Italy, whose practice explores <em>liminality</em>—the threshold between the familiar and the unfamiliar, beauty and distortion, presence and absence.</h2>
+        <div class="statement-body">
+          <p>Working within contemporary figurative sculpture, she uses the human body as a vehicle for investigating psychological tension, transformation, and the instability of identity.</p>
+          <details class="more">
+            <summary>Read full statement</summary>
+            <div class="details-content">
+              <p>Her sculptures are created in resin, bronze, and marble composites, combining traditional sculptural techniques with a contemporary artistic language. Through fragmentation, deformation, and interruption, Durnovo challenges conventional representations of the human figure. Forms that initially appear recognizable gradually become ambiguous, shifting between attraction and discomfort, visibility and concealment, inviting viewers to question their perception of the body.</p>
+              <p>A central theme in Durnovo's contemporary sculpture is the moment when physical form begins to lose its structural coherence. Rather than depicting the body as complete and stable, she explores transitional states—figures that open, fracture, fold, or partially dissolve. Internal voids, hidden spaces, and fragmented anatomies become metaphors for memory, vulnerability, and psychological experience, revealing dimensions that remain unseen yet deeply present.</p>
+              <p>While rooted in figurative sculpture, her artistic practice increasingly approaches the body as an architectural and spatial structure rather than a purely representational object. Scale, materiality, and spatial relationships are used to create immersive sculptural experiences that extend beyond the figure itself. Through her work, Durnovo explores how contemporary sculpture can shape perception, evoke emotional responses, and redefine the relationship between the human body, space, and identity.</p>
+              <p>Based in Florence, Durnovo develops sculptural projects for exhibitions, galleries, collectors, and public spaces, continuing the dialogue between classical sculptural tradition and contemporary artistic practice.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="works" id="works">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Selected<br>works</h2>
+          <p>Fragmented bodies, inaccessible spaces, and altered anatomies become carriers of psychological tension.</p>
+        </div>
+
+        <article class="work-row reveal">
+          <div class="work-visual"><img src="assets/asleep.jpg" alt="Asleep in Armageddon sculpture"></div>
+          <div class="work-info">
+            <div>
+              <h3>Asleep in Armageddon</h3>
+              <div class="work-meta">Resin and marble powder<br>60 × 140 × 65 cm</div>
+            </div>
+            <p class="work-desc">A reclining female figure suspended between rest and collapse. Distortion and interruption transform the familiar body into a space of uncertainty.</p>
+            <div class="work-index">01</div>
+          </div>
+        </article>
+
+        <article class="work-row reverse reveal">
+          <div class="work-visual"><img src="assets/bound-front.jpg" alt="Bound bronze sculpture"></div>
+          <div class="work-info">
+            <div>
+              <h3>Bound</h3>
+              <div class="work-meta">Bronze<br>33 × 20 × 18 cm</div>
+            </div>
+            <p class="work-desc">A study of vulnerability, restraint, and inner presence. The figure exists between submission and resistance, fragility and strength.</p>
+            <div class="work-index">02</div>
+          </div>
+        </article>
+
+        <article class="work-row reveal">
+          <div class="work-visual"><img src="assets/torso-close.jpg" alt="Female Torso sculpture"></div>
+          <div class="work-info">
+            <div>
+              <h3>Female Torso</h3>
+              <div class="work-meta">Resin<br>86 × 49 × 33 cm</div>
+            </div>
+            <p class="work-desc">An incomplete body that continues to hold identity and emotion. The rough surface keeps construction and decay visible at the same time.</p>
+            <div class="work-index">03</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-image reveal"><img src="assets/artist-chair.jpg" alt="Ksenia Durnovò in her Florence studio"></div>
+        <div class="about-copy reveal">
+          <div class="eyebrow">The artist</div>
+          <h2>Ksenia<br>Durnovò</h2>
+          <p class="lead">The body is not presented as complete or stable, but as a spatial structure that can open, fold, fracture, or dissolve.</p>
+          <p>Working in resin, bronze, and marble composites, Ksenia uses fragmentation, deformation, and interruption to challenge fixed perceptions of the human figure.</p>
+          <p>Through scale, materiality, and spatial placement, her works create environments of tension, ambiguity, and presence that extend beyond the figure itself.</p>
+          <div class="cv">
+            <div class="cv-section">
+              <h3>Education</h3>
+              <ul>
+                <li><span class="cv-date">2021–2022</span> — Florence Academy of Art, Florence, Italy</li>
+                <li><span class="cv-date">2008–2009</span> — Master’s Degree in Animation, British Higher School of Art and Design, Moscow, Russia</li>
+                <li><span class="cv-date">2000–2005</span> — Bachelor’s Degree in Graphic Design, Moscow State Textile University, Moscow, Russia</li>
+              </ul>
+            </div>
+            <div class="cv-section">
+              <h3>Selected Exhibitions</h3>
+              <ul>
+                <li><span class="cv-date">January – February 5, 2026</span> — Group Exhibition (with two artists), Studio Eterea, Florence, Italy</li>
+                <li><span class="cv-date">November 17–24, 2024</span> — Armonie Visive (exhibition and live sculpting demo), Palazzo Ducale, Martina Franca, Italy</li>
+                <li><span class="cv-date">December 16, 2024</span> — Open Studio, Group Exhibition, Studio Eterea, Florence, Italy</li>
+                <li><span class="cv-date">June 15–16, 2024</span> — Live Sculpting Performance, CitArts x G7, Martina Franca, Italy</li>
+                <li><span class="cv-date">2022</span> — Annihilation (installation), Art Fair Focus, Carrousel du Louvre, Paris, France</li>
+                <li><span class="cv-date">October 2022</span> — Confused Thoughts (sculptural installation), The Social Hub Florence (permanent installation)</li>
+                <li><span class="cv-date">June 2022</span> — Student Exhibition, Sculpture Department, Florence Academy of Art, Florence, Italy</li>
+                <li><span class="cv-date">January 18–21, 2019</span> — Fragments, Group Sculpture Exhibition, Thor Studio, Florence, Italy</li>
+              </ul>
+            </div>
+            <div class="cv-section">
+              <h3>Awards & Recognition</h3>
+              <ul>
+                <li><span class="cv-date">2024</span> — Selected Artist, CitArts x G7 Program, Martina Franca, Italy</li>
+                <li><span class="cv-date">2023</span> — Honorable Mention, Sculpture Category, Art Renewal Center, 16th International ARC Salon</li>
+              </ul>
+            </div>
+            <div class="cv-section">
+              <h3>Publications</h3>
+              <ul><li><span class="cv-date">2023</span> — Bound and Vortex included in the catalogue, Art Renewal Center, 16th International ARC Salon</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="wrap">
+        <div class="eyebrow">Inside the studio</div>
+        <h2 class="process-title reveal">Form is built<br>from within</h2>
+        <div class="process-grid reveal">
+          <figure><img src="assets/process-head.jpg" alt="Sculpting a monumental head"></figure>
+          <figure><img src="assets/process-clay.jpg" alt="Ksenia sculpting in clay"></figure>
+          <figure><img src="assets/studio-wide.jpg" alt="Florence sculpture studio"></figure>
+        </div>
+        <div class="process-caption reveal">
+          <span>Observation, anatomy, geometry, rhythm, and volume.</span>
+          <span>The studio is a place for rigorous practice as well as open experimentation.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workshops" id="workshops">
+      <div class="wrap">
+        <div class="eyebrow">Eterea Art Studio · Florence</div>
+        <h2 class="reveal">Workshops</h2>
+        <div class="studio-intro reveal">
+          <div class="studio-copy">
+            <h3>Eterea Art Studio</h3>
+            <p>Located in the heart of Florence, Eterea Art Studio is a contemporary, multifunctional creative space dedicated to sculpture, drawing, and artistic practice. The studio hosts sculpture and drawing courses, private workshops, exhibitions, artist residencies, and creative events, while also offering a unique venue for private art experiences, photoshoots, and cultural gatherings. Combining classical artistic traditions with a contemporary approach, Eterea provides an inspiring environment for artists, students, and art enthusiasts from around the world.</p>
+          </div>
+        </div>
+
+        <article class="course reveal">
+          <div class="course-num">01</div>
+          <div>
+            <h3>Private Art Session</h3>
+            <p class="course-desc">A personalized one-to-one session tailored to your artistic interests and skill level. The lesson may focus on drawing, sculpture, composition, anatomy, creative development, or portfolio guidance.</p>
+            <details class="more"><summary>More details</summary><div class="details-content"><p>Suitable for beginners, students, and practicing artists seeking individual feedback and professional support.</p><strong>What you will learn:</strong><ul><li>Individual artistic techniques</li><li>Creative problem-solving</li><li>Composition and visual thinking</li><li>Material exploration</li><li>Personal project development</li></ul></div></details>
+          </div>
+          <div class="course-data"><strong>€650 / 5 lessons</strong>3 hours<br>Materials included<br>Beginner to advanced<br><a class="course-cta" href="#contact">Request a session</a></div>
+        </article>
+
+        <article class="course reveal">
+          <div class="course-num">02</div>
+          <div>
+            <h3>Grotesque Figurative Drawing</h3>
+            <p class="course-desc">This drawing workshop explores expressive and grotesque approaches to the human figure. Through observation, imagination, and experimentation, participants learn how to distort, transform, and reinterpret form while maintaining a strong sense of structure and composition.</p>
+            <details class="more"><summary>More details</summary><div class="details-content"><p>The workshop combines technical drawing skills with contemporary artistic approaches.</p><strong>What you will learn:</strong><ul><li>Figure drawing fundamentals</li><li>Composition and visual balance</li><li>Expressive line and mark-making</li><li>Character and form transformation</li><li>Developing a personal visual language</li></ul></div></details>
+          </div>
+          <div class="course-data"><strong>€150 / person</strong>2 hours<br>Materials included<br>Up to 10 participants<br><a class="course-cta" href="#contact">Book workshop</a></div>
+        </article>
+
+        <article class="course reveal">
+          <div class="course-num">03</div>
+          <div>
+            <h3>Sculpture Workshop</h3>
+            <p class="course-desc">Learn the fundamentals of figurative sculpture through a hands-on introduction to form, volume, proportion, and anatomy. Participants will create their own sculptural study while developing an understanding of three-dimensional composition and artistic observation.</p>
+            <details class="more"><summary>More details</summary><div class="details-content"><p>Suitable for beginners as well as those with previous artistic experience.</p><strong>What you will learn:</strong><ul><li>Basic sculpting techniques</li><li>Understanding form and volume</li><li>Human proportions and anatomy</li><li>Working with sculptural materials</li><li>Surface treatment and finishing</li></ul></div></details>
+          </div>
+          <div class="course-data"><strong>€500 / 5 lessons</strong>3 hours<br>Materials included<br>Up to 5 participants<br><a class="course-cta" href="#contact">Book workshop</a></div>
+        </article>
+
+        <article class="course reveal">
+          <div class="course-num">04</div>
+          <div>
+            <h3>Advanced Sculpture Course: Drawing in Space</h3>
+            <p class="course-desc">This advanced sculpture course introduces students to the “Drawing in Space” method rooted in classical sculpture and observational practice. The course focuses on understanding form, structure, rhythm, and volume through three-dimensional construction.</p>
+            <details class="more"><summary>More details</summary><div class="details-content"><p>Working from selected facial studies of Michelangelo's David, participants explore how complex forms emerge from underlying geometry, movement, and anatomical relationships. Rather than copying surfaces, students learn to build form from within, developing a deeper awareness of spatial thinking and sculptural logic.</p><p>Through intensive study of the eyes, nose, mouth, and ear, the course examines the balance between anatomical accuracy and artistic interpretation that defines the classical tradition. These exercises provide a rigorous foundation for portrait sculpture, figure sculpture, and advanced figurative practice.</p><strong>What you will learn:</strong><ul><li>The principles of the Drawing in Space method</li><li>Construction of form through volume and structure</li><li>Advanced observation and spatial analysis</li><li>Facial anatomy and classical proportions</li><li>Rhythm, gesture, and movement in sculpture</li><li>Professional approaches to figurative sculpture</li></ul></div></details>
+          </div>
+          <div class="course-data"><strong>€600 / 5 lessons</strong>3 hours<br>Materials included<br>Intermediate to advanced<br><a class="course-cta" href="#contact">Apply for course</a></div>
+        </article>
+
+        <article class="course reveal">
+          <div class="course-num">05</div>
+          <div>
+            <h3>Portfolio Preparation for Art Academy Admission</h3>
+            <p class="course-desc">Designed for aspiring artists, this course provides professional guidance in developing a strong sculpture portfolio for admission to leading Italian art academies and universities.</p>
+            <details class="more"><summary>More details</summary><div class="details-content"><p>Whether you are applying for a Bachelor's, Master's, or foundation program, the course focuses on building both technical skills and a cohesive body of work that reflects your artistic potential.</p><p>Students work individually with an experienced sculptor to strengthen their understanding of anatomy, proportion, composition, and three-dimensional form while developing original sculptures tailored to portfolio requirements. Throughout the course, participants receive constructive feedback, portfolio reviews, and guidance on presenting their work for competitive admissions.</p><strong>What you will learn:</strong><ul><li>Portfolio development for Italian art academies</li><li>Figurative sculpture and observational modeling</li><li>Human anatomy, proportion, and composition</li><li>Clay modeling and sculptural techniques</li><li>Individual artistic development and project planning</li><li>Portfolio review and admission guidance</li></ul></div></details>
+          </div>
+          <div class="course-data"><strong>Price upon request</strong>Duration upon request<br>Materials included<br>Intermediate to advanced<br><a class="course-cta" href="#contact">Request details</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience">
+      <img src="assets/artist-inside.jpg" alt="Private creative experience in the studio">
+      <div class="experience-copy reveal">
+        <div class="eyebrow">Private groups</div>
+        <h2>Art & wine<br>experience</h2>
+        <p>Looking for an unforgettable way to celebrate a special occasion? Our studio offers private creative experiences that combine art, wine, and the atmosphere of Florence.</p>
+        <button class="modal-trigger" type="button" data-modal-open="wine-modal">Discover the experience</button>
+        <a class="pill" href="#contact">Price upon request · 3–4 hours</a>
+      </div>
+    </section>
+
+    <div class="experience-modal" id="wine-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wine-modal-title">
+      <div class="modal-panel">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
+        <div class="eyebrow">Private groups · Florence</div>
+        <h3 id="wine-modal-title">Art & Wine Experience</h3>
+        <p>Perfect for bachelorette parties, birthdays, corporate gatherings, or a unique evening with friends, these sessions invite guests to explore drawing or sculpture in a relaxed and inspiring environment.</p>
+        <p>To make the experience even more memorable, we can arrange a professional male model for a life drawing or sculpting session. Guests will enjoy a selection of Tuscan wines and local appetizers while creating their own artwork under professional guidance.</p>
+        <p>Located in the heart of Florence, the studio provides an intimate and elegant setting where creativity, conversation, and celebration come together.</p>
+        <strong>Available activities:</strong>
+        <ul><li>Life drawing sessions</li><li>Figure sculpture workshops</li><li>Wine and art evenings</li><li>Private group events</li><li>Customized creative experiences</li></ul>
+        <p><strong>Duration:</strong> 3–4 hours<br><strong>Price:</strong> Upon request, depending on the number of guests and the selected experience.</p>
+      </div>
+    </div>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="eyebrow">Visit the studio</div>
+        <h2 class="reveal">Florence</h2>
+        <div class="contact-grid reveal">
+          <div class="contact-big">Come to sculpt,<br>draw, observe,<br>and transform.</div>
+          <div class="contact-list">
+            <strong>Eterea Art Studio</strong><br>
+            Via Maggio, 21<br>
+            50125 Firenze FI, Italy<br><br>
+            <a href="tel:+393500943780">+39 350 094 3780</a><br>
+            <a href="https://www.instagram.com/durnovo.studio/">@durnovo.studio</a><br>
+            <a href="https://www.instagram.com/etereaartstudio/">@etereaartstudio</a>
+          </div>
+        </div>
+        <div class="footer">
+          <span>© 2026 Ksenia Durnovò</span>
+          <span>Contemporary sculpture · Florence</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const modal = document.getElementById('wine-modal');
+    const openModal = () => { modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); };
+    const closeModal = () => { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); };
+    document.querySelector('[data-modal-open="wine-modal"]').addEventListener('click', openModal);
+    modal.querySelector('.modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+  </script>
+</body>
+</html>
