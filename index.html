@@ -48,6 +48,8 @@
       padding:20px var(--pad);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
       pointer-events:none;
     }
+    .nav.scrolled{background:#000;mix-blend-mode:normal;pointer-events:auto}
+    html{scroll-padding-top:64px}
     .nav a{pointer-events:auto}
     .nav-links{display:flex;gap:24px}
 
@@ -83,9 +85,10 @@
     .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
     .section-head h2{font-size:var(--h2);line-height:.88;letter-spacing:-.055em;margin:0;font-weight:500;text-transform:uppercase}
     .section-head p{max-width:360px;margin:0 0 8px;font-size:14px;line-height:1.45}
+    .works .wrap{container-type:inline-size}
     .work-row{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(28px,5vw,84px);padding:36px 0 64px;border-top:1px solid var(--line);overflow-anchor:none}
     .work-row.reverse .work-visual{order:2}
-    .work-visual{position:relative;width:100%;height:min(52vw,66svh,680px);border:0;padding:0;overflow:hidden;background:#111;cursor:zoom-in}
+    .work-visual{position:relative;width:100%;height:max(53cqw,min(78vw,99svh,1020px));border:0;padding:0;overflow:hidden;background:#111;cursor:zoom-in}
     .work-visual span{position:absolute;bottom:14px;right:14px;background:#111c;color:white;padding:10px 14px;font-size:12px;letter-spacing:.08em}
     .work-row details{font:14px/1.6 Arial,sans-serif}
     .work-row summary{cursor:pointer;margin-bottom:8px}
@@ -194,7 +197,7 @@
       .statement-body{grid-column:1}
       .studio-intro .studio-copy{grid-column:1}
       .work-row,.work-row.reverse{grid-template-columns:1fr;gap:22px;padding:24px 0 40px}
-      .work-visual{height:min(105vw,48svh)}
+      .work-visual{height:max(112cqw,min(157.5vw,72svh))}
       .work-row.reverse .work-visual{order:0}
       .about-image{position:relative;top:0;height:70vh}
       .process-grid{grid-template-columns:1fr;grid-template-rows:70vh 52vh 52vh}
@@ -227,12 +230,13 @@
     .enquire::after{content:"↗";font:20px/1 Arial,sans-serif}
     .enquire:hover,.enquire:focus-visible{background:var(--accent)}
     .enquire:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-    #enquiry{inset:0 auto auto 0;margin:0;max-height:calc(100dvh - 24px)}
+    #enquiry{inset:0;margin:auto;max-height:calc(100dvh - 24px)}
     @media(max-width:560px){.enquire{width:100%}}
     #works .section-head h2{font-size:min(var(--h2),10.7vw)}
     .footer{flex-wrap:wrap}
     .footer button,.plain{padding:0;background:none;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
     dialog.modal-panel{border:0;width:min(460px,92vw);padding:36px 28px;margin:auto}
+    #enquiry::backdrop{background:rgba(0,0,0,.75)}
     dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
     dialog h2{font-size:30px;font-weight:500;letter-spacing:-.04em;margin:0 32px 18px 0}
     dialog label{display:block;font-size:13px;margin:16px 0}
@@ -584,6 +588,11 @@
     <div class="choices"><button class="action" data-choice="yes">Accept</button><button class="action" data-choice="no">Decline</button></div>
   </aside>
   <script>
+    const nav = document.querySelector('.nav');
+    const updateNav = () => nav.classList.toggle('scrolled', window.scrollY > 0);
+    window.addEventListener('scroll', updateNav, {passive:true});
+    updateNav();
+
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('is-visible');
@@ -637,23 +646,11 @@
     };
 
     const enquiry = document.getElementById('enquiry');
-    let activeButton;
-    function positionEnquiry() {
-      if (!enquiry.open) return;
-      const rect = activeButton.getBoundingClientRect();
-      const place = (center, size, limit) => Math.max(12, Math.min(center - size / 2, limit - size - 12));
-      enquiry.style.left = place(rect.left + rect.width / 2, enquiry.offsetWidth, document.documentElement.clientWidth) + 'px';
-      enquiry.style.top = place(rect.top + rect.height / 2, enquiry.offsetHeight, window.innerHeight) + 'px';
-    }
-    window.addEventListener('resize', positionEnquiry);
     document.querySelectorAll('.enquire').forEach(button => {
       button.onclick = () => {
         document.getElementById('selected-work').textContent = button.closest('article').querySelector('h3').textContent;
-        activeButton = button;
-        enquiry.style.top = "12px";
         enquiry.showModal();
         enquiry.scrollTop = 0;
-        positionEnquiry();
       };
     });
     enquiry.querySelector('form').onsubmit = event => event.preventDefault();
