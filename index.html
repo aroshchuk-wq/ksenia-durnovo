@@ -69,7 +69,7 @@
     .hero-title{font-size:var(--display);line-height:.78;letter-spacing:-.075em;margin:0;text-transform:uppercase;font-weight:500}
     .hero-title span{display:block}
     .hero-bottom{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:30px;margin-top:28px}
-    .hero-bottom p{font-size:clamp(16px,1.3vw,22px);margin:0;max-width:520px}
+    .hero-bottom p{font-size:clamp(16px,1.3vw,22px);margin:0;max-width:680px}
     .scroll{justify-self:end;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 
     /* STATEMENT */
@@ -83,17 +83,27 @@
     .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
     .section-head h2{font-size:var(--h2);line-height:.88;letter-spacing:-.055em;margin:0;font-weight:500;text-transform:uppercase}
     .section-head p{max-width:360px;margin:0 0 8px;font-size:14px;line-height:1.45}
-    .work-row{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(18px,3vw,50px);padding:42px 0 110px;border-top:1px solid var(--line)}
-    .work-row.reverse{grid-template-columns:.65fr 1.35fr}
+    .work-row{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(28px,5vw,84px);padding:36px 0 64px;border-top:1px solid var(--line);overflow-anchor:none}
     .work-row.reverse .work-visual{order:2}
-    .work-visual{min-height:78vh;background:#111;overflow:hidden}
+    .work-visual{position:relative;width:100%;height:min(52vw,66svh,680px);border:0;padding:0;overflow:hidden;background:#111;cursor:zoom-in}
+    .work-visual span{position:absolute;bottom:14px;right:14px;background:#111c;color:white;padding:10px 14px;font-size:12px;letter-spacing:.08em}
+    .work-row details{font:14px/1.6 Arial,sans-serif}
+    .work-row summary{cursor:pointer;margin-bottom:8px}
+    #gallery{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#101010;color:white;border:0;padding:16px;margin:0}
+    #gallery[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+    #gallery header,#gallery footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    #gallery button{background:none;color:white;border:1px solid #777;border-radius:50%;width:46px;height:46px;flex:none;font-size:24px;cursor:pointer}
+    #gallery footer{justify-content:center;gap:24px}
+    #frame{overflow:hidden;touch-action:pan-y pinch-zoom}
+    #frame img{object-fit:contain}
+    #frame img.detail{object-fit:cover;transform:scale(1.6)}
+    #counter{min-width:100px;text-align:center;font-size:13px}
     .work-visual img{transition:transform .8s ease}
     .work-visual:hover img{transform:scale(1.02)}
-    .work-info{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-top:4px}
+    .work-info{display:flex;flex-direction:column;gap:16px;padding-top:4px}
     .work-info h3{font-size:var(--h3);line-height:.96;letter-spacing:-.04em;margin:0 0 14px}
     .work-meta{font-size:13px;line-height:1.6;text-transform:uppercase;letter-spacing:.08em}
-    .work-desc{font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,1.4vw,24px);line-height:1.45;max-width:520px}
-    .work-index{font-size:clamp(60px,8vw,120px);line-height:.8;letter-spacing:-.06em;color:#d7d5ce}
+    .work-desc{font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,1.4vw,24px);line-height:1.45;max-width:680px}
 
     /* ABOUT */
     .about{background:#fff;padding:clamp(90px,12vw,180px) 0}
@@ -155,8 +165,7 @@
 
 
     /* EXPERIENCE MODAL */
-    .modal-trigger{appearance:none;background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;padding:0 0 5px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-    .modal-panel{position:relative;width:min(760px,100%);max-height:min(86vh,860px);overflow:auto;background:var(--paper);color:var(--ink);padding:clamp(28px,5vw,68px)}
+    .modal-panel{position:fixed;width:min(760px,100%);max-height:min(86vh,860px);overflow:auto;background:var(--paper);color:var(--ink);padding:clamp(28px,5vw,68px)}
     .modal-close{position:absolute;right:20px;top:16px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer}
     .modal-panel h3{font-size:clamp(38px,6vw,78px);line-height:.92;letter-spacing:-.05em;text-transform:uppercase;margin:0 50px 30px 0;font-weight:500}
     .modal-panel p{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;margin:0 0 18px}
@@ -184,9 +193,9 @@
       .statement-grid{gap:30px}
       .statement-body{grid-column:1}
       .studio-intro .studio-copy{grid-column:1}
-      .work-row,.work-row.reverse{grid-template-columns:1fr}
+      .work-row,.work-row.reverse{grid-template-columns:1fr;gap:22px;padding:24px 0 40px}
+      .work-visual{height:min(105vw,48svh)}
       .work-row.reverse .work-visual{order:0}
-      .work-visual{min-height:68vh}
       .about-image{position:relative;top:0;height:70vh}
       .process-grid{grid-template-columns:1fr;grid-template-rows:70vh 52vh 52vh}
       .process-grid figure:nth-child(1){grid-row:auto}
@@ -203,7 +212,6 @@
       .hero-bottom{gap:18px}
       .scroll{justify-self:start}
       .section-head{align-items:start;flex-direction:column;gap:20px}
-      .work-visual{min-height:56vh}
       .process-grid{grid-template-rows:64vh 48vh 48vh}
       .process-caption{grid-template-columns:1fr}
       .course{grid-template-columns:1fr}
@@ -212,12 +220,15 @@
       .cv-row{grid-template-columns:1fr;gap:6px}
       .footer{flex-direction:column}
     }
-    .work-info,.installation>div{min-width:0;overflow-wrap:anywhere}
+    .work-info{min-width:0;overflow-wrap:anywhere}
     .work-desc p:first-child{margin-top:0}
-    .enquire{align-self:flex-start;text-align:left}
-    .installation{display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;border-top:1px solid var(--line);padding:48px 0}
-    .installation h3{font-size:var(--h3);letter-spacing:-.04em;margin:0 0 24px}
-    .installation .work-desc{max-width:740px}
+    .work-desc p:last-of-type{margin-bottom:20px}
+    .enquire{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:100%;min-height:50px;padding:14px 20px;background:var(--ink);color:#fff;border:0;cursor:pointer;font:600 12px/1.35 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
+    .enquire::after{content:"↗";font:20px/1 Arial,sans-serif}
+    .enquire:hover,.enquire:focus-visible{background:var(--accent)}
+    .enquire:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+    #enquiry{inset:0 auto auto 0;margin:0;max-height:calc(100dvh - 24px)}
+    @media(max-width:560px){.enquire{width:100%}}
     #works .section-head h2{font-size:min(var(--h2),10.7vw)}
     .footer{flex-wrap:wrap}
     .footer button,.plain{padding:0;background:none;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -234,8 +245,7 @@
     .choices{display:flex;flex-wrap:wrap;gap:8px}
     .choices button{flex:1}
     .choices button+button{background:transparent;color:var(--ink)}
-    body:has(dialog[open]){overflow:hidden}
-    @media(max-width:900px){.installation{grid-template-columns:1fr}}
+    html:has(dialog[open]){overflow:hidden;scroll-behavior:auto;overflow-anchor:none}
   </style>
 </head>
 <body>
@@ -293,67 +303,80 @@
           <div class="eyebrow">Gallery</div>
         </div>
         <article class="work-row reveal">
-          <div class="work-visual"><img src="assets/asleep.jpg" alt="Asleep in Armageddon sculpture"></div>
+          <button type="button" class="work-visual" aria-haspopup="dialog" aria-label="Open gallery for Asleep in Armageddon" data-slides="asleep asleep-2 asleep:50,25 asleep-2:50,75">
+            <img src="assets/asleep.jpg" alt="Asleep in Armageddon">
+            <span>View gallery · 4 ↗</span>
+          </button>
           <div class="work-info">
-            <div>
-              <h3>Asleep in Armageddon</h3>
-              <div class="work-meta">Resin and marble powder<br>60 × 140 × 65 cm</div>
-            </div>
+            <h3>Asleep in Armageddon</h3>
             <div class="work-desc"><p>A contemporary figurative sculpture exploring liminality, fragmentation, and the instability of the human body. A reclining female figure appears suspended between rest and collapse, familiarity and estrangement. Through distortion and interruption of form, the work challenges conventional perceptions of the body and creates a sense of psychological tension.</p>
-<p>Combining resin, bronze, and marble powder, the sculpture investigates themes of transformation, vulnerability, and partial absence, inviting viewers to reflect on the fragile boundary between presence and disappearance.</p></div>
-            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
-            <div class="work-index">01</div>
+<p>Combining resin, bronze, and marble powder, the sculpture investigates themes of transformation, vulnerability, and partial absence, inviting viewers to reflect on the fragile boundary between presence and disappearance.</p>
+            <button type="button" class="enquire" aria-haspopup="dialog" aria-controls="enquiry">Enquire about the work</button>
+            </div>
+            <div class="work-meta">Resin and marble powder<br>60 × 140 × 65 cm</div>
           </div>
         </article>
 
         <article class="work-row reverse reveal">
-          <div class="work-visual"><img src="assets/bound-front.jpg" alt="Bound bronze sculpture"></div>
+          <button type="button" class="work-visual" aria-haspopup="dialog" aria-label="Open gallery for Bound" data-slides="bound-front bound-side bound-front:50,19 bound-side:50,54">
+            <img src="assets/bound-front.jpg" alt="Bound">
+            <span>View gallery · 4 ↗</span>
+          </button>
           <div class="work-info">
-            <div>
-              <h3>Bound</h3>
-              <div class="work-meta">Bronze<br>33 × 20 × 18 cm</div>
-            </div>
+            <h3>Bound</h3>
             <div class="work-desc"><p>A contemporary figurative bronze sculpture exploring vulnerability, restraint, and the relationship between physical limitation and inner presence. The bound figure exists between submission and resistance, creating a tension between fragility and strength. Through the contrast of the human body and the constricting ropes, the work reflects on themes of control, identity, and psychological endurance.</p>
-<p>Combining classical figurative traditions with a contemporary sculptural approach, the sculpture investigates the body as a site of emotional and psychological experience.</p></div>
-            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
-            <div class="work-index">02</div>
+<p>Combining classical figurative traditions with a contemporary sculptural approach, the sculpture investigates the body as a site of emotional and psychological experience.</p>
+            <button type="button" class="enquire" aria-haspopup="dialog" aria-controls="enquiry">Enquire about the work</button>
+            </div>
+            <div class="work-meta">Bronze<br>33 × 20 × 18 cm</div>
           </div>
         </article>
 
         <article class="work-row reveal">
-          <div class="work-visual"><img src="assets/torso-close.jpg" alt="Female Torso sculpture"></div>
+          <button type="button" class="work-visual" aria-haspopup="dialog" aria-label="Open gallery for Female Torso" data-slides="torso-close torso-front torso-back torso-back:50,35">
+            <img src="assets/torso-close.jpg" alt="Female Torso">
+            <span>View gallery · 4 ↗</span>
+          </button>
           <div class="work-info">
-            <div>
-              <h3>Female Torso</h3>
-              <div class="work-meta">Resin<br>86 × 49 × 33 cm</div>
-            </div>
+            <h3>Female Torso</h3>
             <div class="work-desc"><p>A contemporary figurative sculpture exploring fragmentation, absence, and the enduring presence of the human body. Reduced to a torso and marked by visible ruptures, the figure exists between completion and disappearance, evoking themes of vulnerability, memory, and transformation.</p>
 <p>The rough surface and incomplete anatomy reveal the sculptural process itself, emphasizing the tension between construction and decay. Drawing on both classical traditions and contemporary sculpture, the work investigates how fragmented forms can continue to convey identity, emotion, and physical presence.</p>
-<p>Created in resin, the sculpture reflects an ongoing exploration of the body as a site of psychological experience and perceptual ambiguity.</p></div>
-            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
-            <div class="work-index">03</div>
+<p>Created in resin, the sculpture reflects an ongoing exploration of the body as a site of psychological experience and perceptual ambiguity.</p>
+            <button type="button" class="enquire" aria-haspopup="dialog" aria-controls="enquiry">Enquire about the work</button>
+            </div>
+            <div class="work-meta">Resin<br>86 × 49 × 33 cm</div>
           </div>
         </article>
         <div class="section-head reveal"><h2>Installations</h2></div>
-        <article class="installation reveal">
-          <div><h3>Confused Thoughts, 2021</h3>
-            <div class="work-meta">Year: 2021<br>Category: Installation<br>Medium: Sculptural installation<br>Scale: Monumental<br>Location: The Social Hub, Florence, Italy<br>Collaboration: Ellen Sheidlin</div>
-          </div>
-          <div class="work-desc"><p>Confused Thoughts is a monumental sculptural installation created in collaboration with contemporary artist Ellen Sheidlin. Exploring the relationship between physical form and psychological experience, the work uses the human head as a visual metaphor for the complexity of the inner world.</p>
+        <article class="work-row reverse reveal">
+          <button type="button" class="work-visual" aria-haspopup="dialog" aria-label="Open gallery for Confused Thoughts, 2021" data-slides="process-head artist-head artist-inside studio-wide artist-chair">
+            <img src="assets/process-head.jpg" alt="Confused Thoughts, 2021">
+            <span>View gallery · 5 ↗</span>
+          </button>
+          <div class="work-info">
+            <h3>Confused Thoughts, 2021</h3>
+            <div class="work-desc"><p>Confused Thoughts is a monumental sculptural installation created in collaboration with contemporary artist Ellen Sheidlin. Exploring the relationship between physical form and psychological experience, the work uses the human head as a visual metaphor for the complexity of the inner world.</p>
 <p>The exaggerated scale, expressive facial features, and interplay between realistic anatomy and stylized forms create a sense of introspection and psychological tension.</p>
 <p>The installation was presented in 2021 as part of Ellen Sheidlin’s solo exhibition Comprehended by Fantasy at The Student Hotel in Florence, Italy. It is now a permanent installation at The Social Hub Florence.</p>
-            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
+            <button type="button" class="enquire" aria-haspopup="dialog" aria-controls="enquiry">Enquire about the work</button>
+            </div>
+            <details><summary>Work details</summary><div class="work-meta">Year: 2021<br>Category: Installation<br>Medium: Sculptural installation<br>Scale: Monumental<br>Location: The Social Hub, Florence, Italy<br>Collaboration: Ellen Sheidlin</div></details>
           </div>
         </article>
-        <article class="installation reveal">
-          <div><h3>La Paloma, Barcelona, 2026</h3>
-            <div class="work-meta">Year: 2026<br>Category: Installation<br>Medium: Site-specific sculptural installation<br>Dimensions: Variable<br>Location: La Paloma, Barcelona, Spain<br>Concept: Ksenia Durnovò and Anna Radchenko<br>Curator: Anna Radchenko<br>Project: Shabash by Zarina Bibergan</div>
-          </div>
-          <div class="work-desc"><p>Created for Shabash, a project by Zarina Bibergan, this site-specific sculptural installation explores trauma, memory, vulnerability, and resilience through the fragmentation and reconstruction of the female body.</p>
+        <article class="work-row reveal">
+          <button type="button" class="work-visual" aria-haspopup="dialog" aria-label="Open gallery for La Paloma, Barcelona, 2026" data-slides="ear-portrait ear-portrait-2 ear-portrait-3 ear-portrait:50,35">
+            <img src="assets/ear-portrait.jpg" alt="Temporary studio photograph">
+            <span>Placeholder · View gallery · 4 ↗</span>
+          </button>
+          <div class="work-info">
+            <h3>La Paloma, Barcelona, 2026</h3>
+            <div class="work-desc"><p>Created for Shabash, a project by Zarina Bibergan, this site-specific sculptural installation explores trauma, memory, vulnerability, and resilience through the fragmentation and reconstruction of the female body.</p>
 <p>Recalling the forms of prehistoric Venus figurines, the sculpture draws inspiration from kintsugi, the Japanese art of repairing broken ceramics. Light emerges through the fractures, transforming the visible traces of rupture into an integral part of the work. The delicate presence of red roses introduces a contrast between fragility, destruction, and renewal.</p>
 <p>Rather than concealing the damage, the installation embraces imperfection as part of the body's history, reflecting on the strength it takes to continue living.</p>
 <p>Presented at La Paloma in Barcelona, Spain, the installation brings together contemporary figurative sculpture, light, and spatial composition.</p>
-            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
+            <button type="button" class="enquire" aria-haspopup="dialog" aria-controls="enquiry">Enquire about the work</button>
+            </div>
+            <details><summary>Work details</summary><div class="work-meta">Year: 2026<br>Category: Installation<br>Medium: Site-specific sculptural installation<br>Dimensions: Variable<br>Location: La Paloma, Barcelona, Spain<br>Concept: Ksenia Durnovò and Anna Radchenko<br>Curator: Anna Radchenko<br>Project: Shabash by Zarina Bibergan</div></details>
           </div>
         </article>
       </div>
@@ -519,6 +542,15 @@
     </section>
   </main>
 
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <header><span id="gallery-title"></span><button class="modal-close-gallery" aria-label="Close gallery">×</button></header>
+    <div id="frame"><img src="assets/asleep.jpg" alt=""></div>
+    <footer>
+      <button aria-label="Previous image">←</button>
+      <span id="counter" aria-live="polite"></span>
+      <button aria-label="Next image">→</button>
+    </footer>
+  </dialog>
   <dialog class="modal-panel" id="enquiry" aria-labelledby="selected-work">
     <button class="modal-close" aria-label="Close">×</button>
     <p class="eyebrow">Enquire about the work</p>
@@ -559,11 +591,69 @@
     }, {threshold: .05});
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+    const gallery = document.getElementById('gallery');
+    const frame = document.getElementById('frame');
+    const photo = frame.querySelector('img');
+    const galleryTitle = document.getElementById('gallery-title');
+    const counter = document.getElementById('counter');
+    let slides, current, galleryScroll;
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      const [file, focus] = slides[current].split(':');
+      photo.src = 'assets/' + file + '.jpg';
+      photo.classList.toggle('detail', Boolean(focus));
+      photo.style.transformOrigin = focus ? focus.split(',').join('% ') + '%' : '';
+      photo.style.objectPosition = photo.style.transformOrigin;
+      counter.textContent = (focus ? 'Detail · ' : '') + (current + 1) + ' / ' + slides.length;
+      photo.alt = galleryTitle.textContent + ' — ' + counter.textContent;
+    }
+    document.querySelectorAll('.work-visual').forEach(button => {
+      button.onclick = () => {
+        slides = button.dataset.slides.split(' ');
+        galleryTitle.textContent = button.closest('article').querySelector('h3').textContent
+          + (button.textContent.includes('Placeholder') ? ' · Placeholder images' : '');
+        showSlide(0);
+        galleryScroll = window.scrollY;
+        gallery.showModal();
+      };
+    });
+    gallery.addEventListener("toggle", () => {
+      if (!gallery.open) window.scrollTo({top: galleryScroll, behavior: "instant"});
+    });
+    gallery.querySelector('header button').onclick = () => gallery.close();
+    const [previous, next] = gallery.querySelectorAll('footer button');
+    previous.onclick = () => showSlide(current - 1);
+    next.onclick = () => showSlide(current + 1);
+    gallery.onkeydown = event => {
+      if (event.key === 'ArrowLeft') previous.click();
+      if (event.key === 'ArrowRight') next.click();
+    };
+    let startX;
+    frame.ontouchstart = event => { startX = event.touches.length === 1 ? event.touches[0].clientX : null; };
+    frame.ontouchend = event => {
+      if (startX === null) return;
+      const dx = event.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 48) showSlide(current + (dx < 0 ? 1 : -1));
+    };
+
     const enquiry = document.getElementById('enquiry');
+    let activeButton;
+    function positionEnquiry() {
+      if (!enquiry.open) return;
+      const rect = activeButton.getBoundingClientRect();
+      const place = (center, size, limit) => Math.max(12, Math.min(center - size / 2, limit - size - 12));
+      enquiry.style.left = place(rect.left + rect.width / 2, enquiry.offsetWidth, document.documentElement.clientWidth) + 'px';
+      enquiry.style.top = place(rect.top + rect.height / 2, enquiry.offsetHeight, window.innerHeight) + 'px';
+    }
+    window.addEventListener('resize', positionEnquiry);
     document.querySelectorAll('.enquire').forEach(button => {
       button.onclick = () => {
         document.getElementById('selected-work').textContent = button.closest('article').querySelector('h3').textContent;
+        activeButton = button;
+        enquiry.style.top = "12px";
         enquiry.showModal();
+        enquiry.scrollTop = 0;
+        positionEnquiry();
       };
     });
     enquiry.querySelector('form').onsubmit = event => event.preventDefault();
@@ -571,7 +661,7 @@
     document.querySelectorAll('[data-open]').forEach(button => {
       button.onclick = () => document.getElementById(button.dataset.open).showModal();
     });
-    document.querySelectorAll('dialog').forEach(panel => {
+    document.querySelectorAll('dialog.modal-panel').forEach(panel => {
       panel.querySelector('.modal-close').onclick = () => panel.close();
     });
 
