@@ -107,7 +107,6 @@
 
     /* PROCESS */
     .process{background:#111;color:#fff;padding:clamp(80px,10vw,160px) 0}
-    .process-title{font-size:var(--h2);line-height:.86;letter-spacing:-.06em;margin:0 0 48px;text-transform:uppercase;font-weight:500}
     .process-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:80vh 52vh;gap:12px}
     .process-grid figure{margin:0;overflow:hidden;position:relative;background:#222}
     .process-grid figure:nth-child(1){grid-row:1/3}
@@ -129,12 +128,6 @@
     .course-cta{display:inline-flex;margin-top:22px;border-bottom:1px solid currentColor;padding-bottom:5px}
 
     /* EXPERIENCE */
-    .experience{min-height:90vh;position:relative;color:#fff;display:flex;align-items:end;overflow:hidden;background:#111}
-    .experience img{position:absolute;inset:0;filter:grayscale(1);opacity:.66}
-    .experience:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.06))}
-    .experience-copy{position:relative;z-index:2;padding:80px var(--pad);max-width:950px}
-    .experience h2{font-size:var(--h2);line-height:.86;letter-spacing:-.06em;margin:0 0 36px;text-transform:uppercase;font-weight:500}
-    .experience p{font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,2.3vw,38px);line-height:1.28;margin:0 0 32px}
     .pill{display:inline-block;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:14px 20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 
 
@@ -157,23 +150,17 @@
     .cv-section h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
     .cv-section ul{list-style:none;margin:0;padding:0}
     .cv-section li{font-size:14px;line-height:1.55;margin:0 0 12px}.cv-date{font-weight:700}
-    .experience .more{border-color:rgba(255,255,255,.35);max-width:720px}
-    .experience .details-content{color:#fff}
-    .experience .details-content ul{columns:2;column-gap:36px}
     .course .details-content{font-size:14px}
     .course .details-content strong{font-size:inherit;display:inline;letter-spacing:0;text-transform:none;margin:0}
 
 
     /* EXPERIENCE MODAL */
     .modal-trigger{appearance:none;background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;padding:0 0 5px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-    .experience-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
-    .experience-modal.is-open{display:flex}
     .modal-panel{position:relative;width:min(760px,100%);max-height:min(86vh,860px);overflow:auto;background:var(--paper);color:var(--ink);padding:clamp(28px,5vw,68px)}
     .modal-close{position:absolute;right:20px;top:16px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer}
     .modal-panel h3{font-size:clamp(38px,6vw,78px);line-height:.92;letter-spacing:-.05em;text-transform:uppercase;margin:0 50px 30px 0;font-weight:500}
     .modal-panel p{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;margin:0 0 18px}
     .modal-panel ul{columns:2;column-gap:34px;margin:14px 0 22px;padding-left:18px;font-size:14px;line-height:1.55}
-    body.modal-open{overflow:hidden}
 
     /* CONTACT */
     .contact{background:#fff;padding:clamp(90px,11vw,170px) 0 36px}
@@ -224,8 +211,31 @@
       .course-num{margin-bottom:10px}
       .cv-row{grid-template-columns:1fr;gap:6px}
       .footer{flex-direction:column}
-      .experience .details-content ul{columns:1}
     }
+    .work-info,.installation>div{min-width:0;overflow-wrap:anywhere}
+    .work-desc p:first-child{margin-top:0}
+    .enquire{align-self:flex-start;text-align:left}
+    .installation{display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;border-top:1px solid var(--line);padding:48px 0}
+    .installation h3{font-size:var(--h3);letter-spacing:-.04em;margin:0 0 24px}
+    .installation .work-desc{max-width:740px}
+    #works .section-head h2{font-size:min(var(--h2),10.7vw)}
+    .footer{flex-wrap:wrap}
+    .footer button,.plain{padding:0;background:none;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    dialog.modal-panel{border:0;width:min(460px,92vw);padding:36px 28px;margin:auto}
+    dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
+    dialog h2{font-size:30px;font-weight:500;letter-spacing:-.04em;margin:0 32px 18px 0}
+    dialog label{display:block;font-size:13px;margin:16px 0}
+    dialog input{display:block;width:100%;border:none;border-bottom:1px solid #888;background:transparent;padding:8px 0;font-size:16px}
+    dialog a{text-decoration:underline}
+    .action{border:1px solid currentColor;background:#111;color:#fff;padding:12px 16px;font:inherit;font-size:14px;cursor:pointer}
+    .action:disabled{opacity:.5;cursor:default}
+    #notice{position:fixed;z-index:90;bottom:15px;right:15px;background:var(--paper);width:min(420px,100% - 30px);box-shadow:0 3px 30px #0003;padding:20px;font-size:14px;line-height:1.5}
+    #notice p{margin:0 0 14px}
+    .choices{display:flex;flex-wrap:wrap;gap:8px}
+    .choices button{flex:1}
+    .choices button+button{background:transparent;color:var(--ink)}
+    body:has(dialog[open]){overflow:hidden}
+    @media(max-width:900px){.installation{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -256,7 +266,7 @@
         </div>
         <h1 class="hero-title"><span>Ksenia</span><span>Durnovò</span></h1>
         <div class="hero-bottom">
-          <p>Contemporary figurative sculpture exploring liminality, transformation, and the unstable boundary between beauty and distortion.</p>
+          <p>Contemporary figurative sculpture exploring the unstable boundary between beauty and distortion.</p>
           <a class="scroll" href="#statement">Discover the practice ↓</a>
         </div>
       </div>
@@ -264,18 +274,13 @@
 
     <section class="statement" id="statement">
       <div class="wrap statement-grid reveal">
-        <div class="eyebrow">Artist statement</div>
-        <h2>Ksenia Durnovo is a contemporary sculptor based in Florence, Italy, whose practice explores <em>liminality</em>—the threshold between the familiar and the unfamiliar, beauty and distortion, presence and absence.</h2>
+        <div class="eyebrow">Artistic statement</div>
+        <h2>I was trained in the classical tradition of the figure: anatomy, proportion, the long discipline of looking. My work begins where that tradition starts to give way.</h2>
         <div class="statement-body">
-          <p>Working within contemporary figurative sculpture, she uses the human body as a vehicle for investigating psychological tension, transformation, and the instability of identity.</p>
-          <details class="more">
-            <summary>Read full statement</summary>
-            <div class="details-content">
-              <p>Her sculptures are created in resin, bronze, and marble composites, combining traditional sculptural techniques with a contemporary artistic language. Through fragmentation, deformation, and interruption, Durnovo challenges conventional representations of the human figure. Forms that initially appear recognizable gradually become ambiguous, shifting between attraction and discomfort, visibility and concealment, inviting viewers to question their perception of the body.</p>
-              <p>A central theme in Durnovo's contemporary sculpture is the moment when physical form begins to lose its structural coherence. Rather than depicting the body as complete and stable, she explores transitional states—figures that open, fracture, fold, or partially dissolve. Internal voids, hidden spaces, and fragmented anatomies become metaphors for memory, vulnerability, and psychological experience, revealing dimensions that remain unseen yet deeply present.</p>
-              <p>While rooted in figurative sculpture, her artistic practice increasingly approaches the body as an architectural and spatial structure rather than a purely representational object. Scale, materiality, and spatial relationships are used to create immersive sculptural experiences that extend beyond the figure itself. Through her work, Durnovo explores how contemporary sculpture can shape perception, evoke emotional responses, and redefine the relationship between the human body, space, and identity.</p>
-              <p>Based in Florence, Durnovo develops sculptural projects for exhibitions, galleries, collectors, and public spaces, continuing the dialogue between classical sculptural tradition and contemporary artistic practice.</p>
-            </div>
+          <p>My sculptures are bodies under pressure. A torso that has lost its limbs but not its identity. A woman asleep at the edge of collapse. A figure bound and held still, and somehow more present because of it. I am drawn to states of suspension: rest that is not peace, stillness that carries weight, surfaces that show at once how a body was built and how it wears away.</p>
+          <details class="more"><summary>Read full statement</summary>
+            <div class="details-content"><p>What interests me is the moment the familiar turns strange, when a form we think we know becomes uncertain and asks to be looked at again. I work in resin and marble composites, bronze and plaster, and I leave the traces of making visible: the rough edge, the break, the repair.</p>
+<p>In my work, the body is not an image of beauty to be admired. It is a place where time, memory and constraint settle, and where something still endures.</p></div>
           </details>
         </div>
       </div>
@@ -284,10 +289,9 @@
     <section class="works" id="works">
       <div class="wrap">
         <div class="section-head reveal">
-          <h2>Selected<br>works</h2>
-          <p>Fragmented bodies, inaccessible spaces, and altered anatomies become carriers of psychological tension.</p>
+          <h2>Sculpture</h2>
+          <div class="eyebrow">Gallery</div>
         </div>
-
         <article class="work-row reveal">
           <div class="work-visual"><img src="assets/asleep.jpg" alt="Asleep in Armageddon sculpture"></div>
           <div class="work-info">
@@ -295,7 +299,9 @@
               <h3>Asleep in Armageddon</h3>
               <div class="work-meta">Resin and marble powder<br>60 × 140 × 65 cm</div>
             </div>
-            <p class="work-desc">A reclining female figure suspended between rest and collapse. Distortion and interruption transform the familiar body into a space of uncertainty.</p>
+            <div class="work-desc"><p>A contemporary figurative sculpture exploring liminality, fragmentation, and the instability of the human body. A reclining female figure appears suspended between rest and collapse, familiarity and estrangement. Through distortion and interruption of form, the work challenges conventional perceptions of the body and creates a sense of psychological tension.</p>
+<p>Combining resin, bronze, and marble powder, the sculpture investigates themes of transformation, vulnerability, and partial absence, inviting viewers to reflect on the fragile boundary between presence and disappearance.</p></div>
+            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
             <div class="work-index">01</div>
           </div>
         </article>
@@ -307,7 +313,9 @@
               <h3>Bound</h3>
               <div class="work-meta">Bronze<br>33 × 20 × 18 cm</div>
             </div>
-            <p class="work-desc">A study of vulnerability, restraint, and inner presence. The figure exists between submission and resistance, fragility and strength.</p>
+            <div class="work-desc"><p>A contemporary figurative bronze sculpture exploring vulnerability, restraint, and the relationship between physical limitation and inner presence. The bound figure exists between submission and resistance, creating a tension between fragility and strength. Through the contrast of the human body and the constricting ropes, the work reflects on themes of control, identity, and psychological endurance.</p>
+<p>Combining classical figurative traditions with a contemporary sculptural approach, the sculpture investigates the body as a site of emotional and psychological experience.</p></div>
+            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
             <div class="work-index">02</div>
           </div>
         </article>
@@ -319,8 +327,33 @@
               <h3>Female Torso</h3>
               <div class="work-meta">Resin<br>86 × 49 × 33 cm</div>
             </div>
-            <p class="work-desc">An incomplete body that continues to hold identity and emotion. The rough surface keeps construction and decay visible at the same time.</p>
+            <div class="work-desc"><p>A contemporary figurative sculpture exploring fragmentation, absence, and the enduring presence of the human body. Reduced to a torso and marked by visible ruptures, the figure exists between completion and disappearance, evoking themes of vulnerability, memory, and transformation.</p>
+<p>The rough surface and incomplete anatomy reveal the sculptural process itself, emphasizing the tension between construction and decay. Drawing on both classical traditions and contemporary sculpture, the work investigates how fragmented forms can continue to convey identity, emotion, and physical presence.</p>
+<p>Created in resin, the sculpture reflects an ongoing exploration of the body as a site of psychological experience and perceptual ambiguity.</p></div>
+            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
             <div class="work-index">03</div>
+          </div>
+        </article>
+        <div class="section-head reveal"><h2>Installations</h2></div>
+        <article class="installation reveal">
+          <div><h3>Confused Thoughts, 2021</h3>
+            <div class="work-meta">Year: 2021<br>Category: Installation<br>Medium: Sculptural installation<br>Scale: Monumental<br>Location: The Social Hub, Florence, Italy<br>Collaboration: Ellen Sheidlin</div>
+          </div>
+          <div class="work-desc"><p>Confused Thoughts is a monumental sculptural installation created in collaboration with contemporary artist Ellen Sheidlin. Exploring the relationship between physical form and psychological experience, the work uses the human head as a visual metaphor for the complexity of the inner world.</p>
+<p>The exaggerated scale, expressive facial features, and interplay between realistic anatomy and stylized forms create a sense of introspection and psychological tension.</p>
+<p>The installation was presented in 2021 as part of Ellen Sheidlin’s solo exhibition Comprehended by Fantasy at The Student Hotel in Florence, Italy. It is now a permanent installation at The Social Hub Florence.</p>
+            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
+          </div>
+        </article>
+        <article class="installation reveal">
+          <div><h3>La Paloma, Barcelona, 2026</h3>
+            <div class="work-meta">Year: 2026<br>Category: Installation<br>Medium: Site-specific sculptural installation<br>Dimensions: Variable<br>Location: La Paloma, Barcelona, Spain<br>Concept: Ksenia Durnovò and Anna Radchenko<br>Curator: Anna Radchenko<br>Project: Shabash by Zarina Bibergan</div>
+          </div>
+          <div class="work-desc"><p>Created for Shabash, a project by Zarina Bibergan, this site-specific sculptural installation explores trauma, memory, vulnerability, and resilience through the fragmentation and reconstruction of the female body.</p>
+<p>Recalling the forms of prehistoric Venus figurines, the sculpture draws inspiration from kintsugi, the Japanese art of repairing broken ceramics. Light emerges through the fractures, transforming the visible traces of rupture into an integral part of the work. The delicate presence of red roses introduces a contrast between fragility, destruction, and renewal.</p>
+<p>Rather than concealing the damage, the installation embraces imperfection as part of the body's history, reflecting on the strength it takes to continue living.</p>
+<p>Presented at La Paloma in Barcelona, Spain, the installation brings together contemporary figurative sculpture, light, and spatial composition.</p>
+            <button type="button" class="modal-trigger enquire">Enquire about the work</button>
           </div>
         </article>
       </div>
@@ -330,11 +363,10 @@
       <div class="wrap about-grid">
         <div class="about-image reveal"><img src="assets/artist-chair.jpg" alt="Ksenia Durnovò in her Florence studio"></div>
         <div class="about-copy reveal">
-          <div class="eyebrow">The artist</div>
+          <div class="eyebrow">About</div>
           <h2>Ksenia<br>Durnovò</h2>
-          <p class="lead">The body is not presented as complete or stable, but as a spatial structure that can open, fold, fracture, or dissolve.</p>
-          <p>Working in resin, bronze, and marble composites, Ksenia uses fragmentation, deformation, and interruption to challenge fixed perceptions of the human figure.</p>
-          <p>Through scale, materiality, and spatial placement, her works create environments of tension, ambiguity, and presence that extend beyond the figure itself.</p>
+          <p class="lead">Ksenia Durnovò (b. Moscow) is a sculptor based in Florence, Italy.</p>
+          <p>Before turning to sculpture she worked in Moscow as an illustrator and animator for film studios and publishers, after degrees in graphic design and animation. In Florence she was a resident sculptor at Thor Studio from 2018 and trained in classical figurative sculpture at the Florence Academy of Art (2021–2022). Her work has been shown at Art Fair Focus, Carrousel du Louvre, Paris (2022), Palazzo Ducale, Martina Franca (2024), and La Paloma, Barcelona (2026), and received an Honorable Mention in the Sculpture category of the 16th International ARC Salon (2023). She has collaborated with artists including Ellen Sheidlin, and is co-founder of Eterea, a cultural association and sculpture studio in Florence.</p>
           <div class="cv">
             <div class="cv-section">
               <h3>Education</h3>
@@ -376,7 +408,6 @@
     <section class="process">
       <div class="wrap">
         <div class="eyebrow">Inside the studio</div>
-        <h2 class="process-title reveal">Form is built<br>from within</h2>
         <div class="process-grid reveal">
           <figure><img src="assets/process-head.jpg" alt="Sculpting a monumental head"></figure>
           <figure><img src="assets/process-clay.jpg" alt="Ksenia sculpting in clay"></figure>
@@ -404,78 +435,65 @@
           <div class="course-num">01</div>
           <div>
             <h3>Private Art Session</h3>
+
             <p class="course-desc">A personalized one-to-one session tailored to your artistic interests and skill level. The lesson may focus on drawing, sculpture, composition, anatomy, creative development, or portfolio guidance.</p>
-            <details class="more"><summary>More details</summary><div class="details-content"><p>Suitable for beginners, students, and practicing artists seeking individual feedback and professional support.</p><strong>What you will learn:</strong><ul><li>Individual artistic techniques</li><li>Creative problem-solving</li><li>Composition and visual thinking</li><li>Material exploration</li><li>Personal project development</li></ul></div></details>
+            <details class="more"><summary>More details</summary>
+              <div class="details-content"><p>Suitable for beginners, students, and practicing artists seeking individual feedback and professional support.</p>
+                <strong>What you will learn:</strong><ul><li>Individual artistic techniques</li><li>Creative problem-solving</li><li>Composition and visual thinking</li><li>Material exploration</li><li>Personal project development</li></ul>
+              </div>
+            </details>
           </div>
-          <div class="course-data"><strong>€650 / 5 lessons</strong>3 hours<br>Materials included<br>Beginner to advanced<br><a class="course-cta" href="#contact">Request a session</a></div>
+          <div class="course-data"><strong>€800 per 5 lessons</strong>Duration: 3 hours<br>Materials: Included<br>Level: Beginner to Advanced<br><a class="course-cta" href="#contact">Request a session</a></div>
         </article>
 
         <article class="course reveal">
           <div class="course-num">02</div>
           <div>
-            <h3>Grotesque Figurative Drawing</h3>
-            <p class="course-desc">This drawing workshop explores expressive and grotesque approaches to the human figure. Through observation, imagination, and experimentation, participants learn how to distort, transform, and reinterpret form while maintaining a strong sense of structure and composition.</p>
-            <details class="more"><summary>More details</summary><div class="details-content"><p>The workshop combines technical drawing skills with contemporary artistic approaches.</p><strong>What you will learn:</strong><ul><li>Figure drawing fundamentals</li><li>Composition and visual balance</li><li>Expressive line and mark-making</li><li>Character and form transformation</li><li>Developing a personal visual language</li></ul></div></details>
+            <h3>Sculpture Workshop</h3>
+
+            <p class="course-desc">Learn the fundamentals of figurative sculpture through a hands-on introduction to form, volume, proportion, and anatomy. Participants will create their own sculptural study while developing an understanding of three-dimensional composition and artistic observation.</p>
+            <details class="more"><summary>More details</summary>
+              <div class="details-content"><p>Suitable for beginners as well as those with previous artistic experience.</p>
+                <strong>What you will learn:</strong><ul><li>Basic sculpting techniques</li><li>Understanding form and volume</li><li>Human proportions and anatomy</li><li>Working with sculptural materials</li><li>Surface treatment and finishing</li></ul>
+              </div>
+            </details>
           </div>
-          <div class="course-data"><strong>€150 / person</strong>2 hours<br>Materials included<br>Up to 10 participants<br><a class="course-cta" href="#contact">Book workshop</a></div>
+          <div class="course-data"><strong>€500 per 5 lessons</strong>Duration: 3 hours<br>Materials: Included<br>Group size: Up to 5 participants<br><a class="course-cta" href="#contact">Book workshop</a></div>
         </article>
 
         <article class="course reveal">
           <div class="course-num">03</div>
           <div>
-            <h3>Sculpture Workshop</h3>
-            <p class="course-desc">Learn the fundamentals of figurative sculpture through a hands-on introduction to form, volume, proportion, and anatomy. Participants will create their own sculptural study while developing an understanding of three-dimensional composition and artistic observation.</p>
-            <details class="more"><summary>More details</summary><div class="details-content"><p>Suitable for beginners as well as those with previous artistic experience.</p><strong>What you will learn:</strong><ul><li>Basic sculpting techniques</li><li>Understanding form and volume</li><li>Human proportions and anatomy</li><li>Working with sculptural materials</li><li>Surface treatment and finishing</li></ul></div></details>
+            <h3>Advanced Sculpture Course: Drawing in Space</h3>
+            <strong>Advanced Sculpture Course in Florence</strong>
+            <p class="course-desc">This advanced sculpture course is designed for artists who already have a foundation in sculpture and wish to refine their technical skills, explore new techniques, and expand their artistic practice.</p>
+            <details class="more"><summary>More details</summary>
+              <div class="details-content"><p>Through hands-on exercises and individual artistic guidance, participants develop a deeper understanding of anatomy, proportion, movement, volume, and spatial composition. The course encourages experimentation with sculptural methods, complex forms, and different approaches to three-dimensional construction.</p>
+<p>Combining classical sculpture traditions with contemporary artistic practices, students learn to approach more challenging sculptural projects, develop their own artistic language, and gain greater independence in their creative process.</p>
+                <strong>What you will learn:</strong><ul><li>The principles of the Drawing in Space method</li><li>Construction of form through volume and structure</li><li>Advanced observation and spatial analysis</li><li>Facial anatomy and classical proportions</li><li>Rhythm, gesture, and movement in sculpture</li><li>Professional approaches to figurative sculpture</li></ul>
+              </div>
+            </details>
           </div>
-          <div class="course-data"><strong>€500 / 5 lessons</strong>3 hours<br>Materials included<br>Up to 5 participants<br><a class="course-cta" href="#contact">Book workshop</a></div>
+          <div class="course-data"><strong>€600 per 5 lessons</strong>Duration: 3 hours<br>Materials: Included<br>Level: Intermediate to Advanced<br><a class="course-cta" href="#contact">Apply for course</a></div>
         </article>
 
         <article class="course reveal">
           <div class="course-num">04</div>
           <div>
-            <h3>Advanced Sculpture Course: Drawing in Space</h3>
-            <p class="course-desc">This advanced sculpture course introduces students to the “Drawing in Space” method rooted in classical sculpture and observational practice. The course focuses on understanding form, structure, rhythm, and volume through three-dimensional construction.</p>
-            <details class="more"><summary>More details</summary><div class="details-content"><p>Working from selected facial studies of Michelangelo's David, participants explore how complex forms emerge from underlying geometry, movement, and anatomical relationships. Rather than copying surfaces, students learn to build form from within, developing a deeper awareness of spatial thinking and sculptural logic.</p><p>Through intensive study of the eyes, nose, mouth, and ear, the course examines the balance between anatomical accuracy and artistic interpretation that defines the classical tradition. These exercises provide a rigorous foundation for portrait sculpture, figure sculpture, and advanced figurative practice.</p><strong>What you will learn:</strong><ul><li>The principles of the Drawing in Space method</li><li>Construction of form through volume and structure</li><li>Advanced observation and spatial analysis</li><li>Facial anatomy and classical proportions</li><li>Rhythm, gesture, and movement in sculpture</li><li>Professional approaches to figurative sculpture</li></ul></div></details>
-          </div>
-          <div class="course-data"><strong>€600 / 5 lessons</strong>3 hours<br>Materials included<br>Intermediate to advanced<br><a class="course-cta" href="#contact">Apply for course</a></div>
-        </article>
-
-        <article class="course reveal">
-          <div class="course-num">05</div>
-          <div>
             <h3>Portfolio Preparation for Art Academy Admission</h3>
-            <p class="course-desc">Designed for aspiring artists, this course provides professional guidance in developing a strong sculpture portfolio for admission to leading Italian art academies and universities.</p>
-            <details class="more"><summary>More details</summary><div class="details-content"><p>Whether you are applying for a Bachelor's, Master's, or foundation program, the course focuses on building both technical skills and a cohesive body of work that reflects your artistic potential.</p><p>Students work individually with an experienced sculptor to strengthen their understanding of anatomy, proportion, composition, and three-dimensional form while developing original sculptures tailored to portfolio requirements. Throughout the course, participants receive constructive feedback, portfolio reviews, and guidance on presenting their work for competitive admissions.</p><strong>What you will learn:</strong><ul><li>Portfolio development for Italian art academies</li><li>Figurative sculpture and observational modeling</li><li>Human anatomy, proportion, and composition</li><li>Clay modeling and sculptural techniques</li><li>Individual artistic development and project planning</li><li>Portfolio review and admission guidance</li></ul></div></details>
+
+            <p class="course-desc">Designed for aspiring artists, this course provides professional guidance in developing a strong sculpture portfolio for admission to leading Italian art academies and universities. Whether you are applying for a Bachelor's, Master's, or foundation program, the course focuses on building both technical skills and a cohesive body of work that reflects your artistic potential.</p>
+            <details class="more"><summary>More details</summary>
+              <div class="details-content"><p>Students work individually with an experienced sculptor to strengthen their understanding of anatomy, proportion, composition, and three-dimensional form while developing original sculptures tailored to portfolio requirements. Throughout the course, participants receive constructive feedback, portfolio reviews, and guidance on presenting their work for competitive admissions.</p>
+                <strong>What you will learn:</strong><ul><li>Portfolio development for Italian art academies</li><li>Figurative sculpture and observational modeling</li><li>Human anatomy, proportion, and composition</li><li>Clay modeling and sculptural techniques</li><li>Individual artistic development and project planning</li><li>Portfolio review and admission guidance</li></ul>
+              </div>
+            </details>
           </div>
-          <div class="course-data"><strong>Price upon request</strong>Duration upon request<br>Materials included<br>Intermediate to advanced<br><a class="course-cta" href="#contact">Request details</a></div>
+          <div class="course-data"><strong>Price upon request</strong>Duration: upon request<br>Materials: Included<br>Level: Intermediate to Advanced<br><a class="course-cta" href="#contact">Request details</a></div>
         </article>
+
       </div>
     </section>
-
-    <section class="experience">
-      <img src="assets/artist-inside.jpg" alt="Private creative experience in the studio">
-      <div class="experience-copy reveal">
-        <div class="eyebrow">Private groups</div>
-        <h2>Art & wine<br>experience</h2>
-        <p>Looking for an unforgettable way to celebrate a special occasion? Our studio offers private creative experiences that combine art, wine, and the atmosphere of Florence.</p>
-        <button class="modal-trigger" type="button" data-modal-open="wine-modal">Discover the experience</button>
-        <a class="pill" href="#contact">Price upon request · 3–4 hours</a>
-      </div>
-    </section>
-
-    <div class="experience-modal" id="wine-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wine-modal-title">
-      <div class="modal-panel">
-        <button class="modal-close" type="button" aria-label="Close">×</button>
-        <div class="eyebrow">Private groups · Florence</div>
-        <h3 id="wine-modal-title">Art & Wine Experience</h3>
-        <p>Perfect for bachelorette parties, birthdays, corporate gatherings, or a unique evening with friends, these sessions invite guests to explore drawing or sculpture in a relaxed and inspiring environment.</p>
-        <p>To make the experience even more memorable, we can arrange a professional male model for a life drawing or sculpting session. Guests will enjoy a selection of Tuscan wines and local appetizers while creating their own artwork under professional guidance.</p>
-        <p>Located in the heart of Florence, the studio provides an intimate and elegant setting where creativity, conversation, and celebration come together.</p>
-        <strong>Available activities:</strong>
-        <ul><li>Life drawing sessions</li><li>Figure sculpture workshops</li><li>Wine and art evenings</li><li>Private group events</li><li>Customized creative experiences</li></ul>
-        <p><strong>Duration:</strong> 3–4 hours<br><strong>Price:</strong> Upon request, depending on the number of guests and the selected experience.</p>
-      </div>
-    </div>
 
     <section class="contact" id="contact">
       <div class="wrap">
@@ -485,8 +503,7 @@
           <div class="contact-big">Come to sculpt,<br>draw, observe,<br>and transform.</div>
           <div class="contact-list">
             <strong>Eterea Art Studio</strong><br>
-            Via Maggio, 21<br>
-            50125 Firenze FI, Italy<br><br>
+            V. Maggio, 21, 50125 Firenze FI<br><br>
             <a href="tel:+393500943780">+39 350 094 3780</a><br>
             <a href="https://www.instagram.com/durnovo.studio/">@durnovo.studio</a><br>
             <a href="https://www.instagram.com/etereaartstudio/">@etereaartstudio</a>
@@ -494,28 +511,80 @@
         </div>
         <div class="footer">
           <span>© 2026 Ksenia Durnovò</span>
-          <span>Contemporary sculpture · Florence</span>
+          <button data-open="privacy">Privacy policy</button>
+          <button data-open="cookies">Cookie policy &amp; settings</button>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>
     </section>
   </main>
 
+  <dialog class="modal-panel" id="enquiry" aria-labelledby="selected-work">
+    <button class="modal-close" aria-label="Close">×</button>
+    <p class="eyebrow">Enquire about the work</p>
+    <h2 id="selected-work"></h2>
+    <form autocomplete="off">
+      <label>Name<input name="name" required></label>
+      <label>Phone<input type="tel" name="phone" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <p>Online enquiries are not yet available. This form does not save or send your details. Please <a href="tel:+393500943780">call the studio</a>.</p>
+      <button class="action" disabled>Send enquiry</button>
+      <button type="button" class="plain" data-open="privacy">Privacy policy</button>
+    </form>
+  </dialog>
+  <dialog class="modal-panel" id="privacy" aria-labelledby="privacy-title">
+    <button class="modal-close" aria-label="Close">×</button>
+    <h2 id="privacy-title">Privacy policy</h2>
+    <p>This portfolio presents Ksenia Durnovò and Eterea Art Studio. The enquiry form is a preview. Entries stay in the open form and are cleared when you close it.</p>
+    <p>GitHub Pages hosts this website and logs visitors’ IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. Instagram links open an external service with its own privacy policy.</p>
+    <p>For privacy questions or requests, contact Ksenia Durnovò at Eterea Art Studio, Via Maggio 21, 50125 Florence, Italy, or call <a href="tel:+393500943780">+39 350 094 3780</a>.</p>
+  </dialog>
+  <dialog class="modal-panel" id="cookies" aria-labelledby="cookie-title">
+    <button class="modal-close" aria-label="Close">×</button>
+    <h2 id="cookie-title">Cookie policy</h2>
+    <p>This site uses no analytics or advertising cookies. If you accept, one optional cookie remembers your choice for 180 days in this browser. If you decline, we remove that cookie and show the notice again on your next visit.</p>
+    <p>You can change your choice here at any time.</p>
+    <div class="choices"><button class="action" data-choice="yes">Accept</button><button class="action" data-choice="no">Decline</button></div>
+  </dialog>
+  <aside id="notice" hidden aria-label="Cookie choices">
+    <p>May we use one cookie to remember your choice for 180 days? We use no tracking cookies.</p>
+    <p><button class="plain" data-open="privacy">Privacy policy</button> · <button class="plain" data-open="cookies">Cookie policy</button></p>
+    <div class="choices"><button class="action" data-choice="yes">Accept</button><button class="action" data-choice="no">Decline</button></div>
+  </aside>
   <script>
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('is-visible');
       });
-    }, {threshold: .12});
+    }, {threshold: .05});
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    const modal = document.getElementById('wine-modal');
-    const openModal = () => { modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); };
-    const closeModal = () => { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); };
-    document.querySelector('[data-modal-open="wine-modal"]').addEventListener('click', openModal);
-    modal.querySelector('.modal-close').addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+    const enquiry = document.getElementById('enquiry');
+    document.querySelectorAll('.enquire').forEach(button => {
+      button.onclick = () => {
+        document.getElementById('selected-work').textContent = button.closest('article').querySelector('h3').textContent;
+        enquiry.showModal();
+      };
+    });
+    enquiry.querySelector('form').onsubmit = event => event.preventDefault();
+    enquiry.onclose = () => enquiry.querySelector('form').reset();
+    document.querySelectorAll('[data-open]').forEach(button => {
+      button.onclick = () => document.getElementById(button.dataset.open).showModal();
+    });
+    document.querySelectorAll('dialog').forEach(panel => {
+      panel.querySelector('.modal-close').onclick = () => panel.close();
+    });
+
+    const notice = document.getElementById('notice');
+    notice.hidden = document.cookie.split('; ').includes('durnovo_choice=yes');
+    document.querySelectorAll('[data-choice]').forEach(button => {
+      button.onclick = () => {
+        const age = button.dataset.choice === 'yes' ? 180 * 86400 : 0;
+        document.cookie = 'durnovo_choice=yes; Max-Age=' + age + '; Path=/ksenia-durnovo/; SameSite=Lax; Secure';
+        notice.hidden = true;
+        button.closest('dialog')?.close();
+      };
+    });
   </script>
 </body>
 </html>
